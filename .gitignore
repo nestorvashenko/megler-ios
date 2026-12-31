@@ -1,7 +1,5 @@
 /build/
 /release/
-/app/Megler/AppPackages/
-/app/Megler/*.cer
 *.pfx
 *.user
 .claude/

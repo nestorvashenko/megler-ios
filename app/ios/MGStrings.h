@@ -1,6 +1,6 @@
 #import <Foundation/Foundation.h>
 /*
- * Megler's words in the user's language: the W10M shell's own strings (app/Megler/strings/<language>.json, copied into
+ * Megler's words in the user's language: the W10M shell's own strings (app/shared/strings/<language>.json, copied into
  * Megler.app/strings by tools/build-ios.sh), with the iOS shell's (app/ios/strings/ios.<language>.json) over them -- as
  * BlackBerry 10's library takes them, so that each platform says the same things the same way and a translation done once
  * serves all of them.

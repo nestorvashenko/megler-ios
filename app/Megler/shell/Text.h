@@ -1,5 +1,5 @@
 // Megler's own words on its screens, in the user's language (docs/I18N.md): a table of keys to texts, one file of them for
-// each language in app/Megler/strings/<tag>.json, compiled in (tools/strings-gen.py). English is the source and the
+// each language in app/shared/strings/<tag>.json, compiled in (tools/strings-gen.py). English is the source and the
 // fallback of a key a language lacks; a key no language has shows as itself, a mistake that is seen.
 //
 // The language: Settings' choice (settings::uiLanguage, told by App.cpp through choose() once the settings are read) where it

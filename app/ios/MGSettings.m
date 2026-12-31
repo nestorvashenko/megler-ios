@@ -12,6 +12,8 @@
 #import "MGStrings.h"
 #import "MGTextViewController.h"
 
+#import <QuartzCore/QuartzCore.h>
+
 NSString *const MGSettingRenderCap = @"megler.renderCap";
 NSString *const MGSettingLocale = @"megler.locale";
 NSString *const MGSettingLocation = @"megler.location";
@@ -85,7 +87,8 @@ static BOOL tag_ok(NSString *tag)
 {
     NSCharacterSet *bad = [[NSCharacterSet characterSetWithCharactersInString:
         @"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-"] invertedSet];
-    NSString *lang = [[tag componentsSeparatedByString:@"-"] firstObject];
+    NSArray *parts = [tag componentsSeparatedByString:@"-"];
+    NSString *lang = [parts objectAtIndex:0];
     NSCharacterSet *letters = [NSCharacterSet letterCharacterSet];
     NSUInteger i;
     if (!tag.length || [tag rangeOfCharacterFromSet:bad].location != NSNotFound || lang.length < 2 || lang.length > 3) return NO;

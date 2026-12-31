@@ -1,0 +1,76 @@
+default = ["ios-package"]
+
+[project]
+name = "megler-ios"
+kind = "tool"
+archs = ["armv7"]
+min_ios = "6.0"
+sdk = "6.1"
+src = ["app/ios/*.m"]
+
+[vars]
+IOS_SDK = "${MEOW_TOOLS}/theos/sdks/iPhoneOS6.1.sdk"
+IOS_TC = "${MEOW_TC}"
+
+[slice.armv7]
+cc = "${IOS_TC}/clang"
+ar = "${IOS_TC}/llvm-ar"
+flags = ["-target", "armv7-apple-ios6.0", "-isysroot", "${IOS_SDK}", "-mthumb", "-march=armv7-a", "-mfloat-abi=softfp", "-mfpu=neon"]
+
+[slice.armv7-core]
+cc = "${IOS_TC}/clang"
+ar = "${IOS_TC}/llvm-ar"
+flags = ["-target", "armv7-apple-ios9.0", "-isysroot", "${IOS_SDK}", "-mthumb", "-march=armv7-a", "-mfloat-abi=softfp", "-mfpu=neon"]
+
+[target.ios-core]
+slices = ["armv7-core"]
+link = "archive"
+output = "build/meow/ios/libmegler-ios-core.a"
+cflags = ["-fPIC", "-fno-common", "-D_FORTIFY_SOURCE=0", "-Wall", "-Wextra", "-Wno-unused-parameter", "-Wno-sign-compare", "-Wno-missing-field-initializers", "-std=gnu11", "-DMG_IOS=1", "-DMG_HAVE_SQLITE=1", "-Ibuild/sqlite", "-DMAP_ANONYMOUS=MAP_ANON", "-include", "core/src/host/darwin/mg_ios_prefix.h", "-mabi=aapcs", "-femulated-tls", "-ffixed-r9", "-fno-builtin-sin", "-fno-builtin-cos", "-fno-builtin-sinf", "-fno-builtin-cosf", "-O2", "-Icore/include", "-Icore/third_party/zlib", "-Icore/third_party/libxaac", "-Icore/third_party/libvpx"]
+
+[[target.ios-core.src]]
+files = ["core/src/**/*.c", "core/tests/*.c", "core/third_party/zlib/*.c"]
+exclude = ["core/src/host/darwin/**", "core/tests/mg_tests_main.c", "core/third_party/zlib/gz*.c"]
+
+[target.ios-sys]
+slices = ["armv7"]
+link = "archive"
+output = "build/meow/ios/libmegler-ios-sys.a"
+cflags = ["-O1", "-g", "-DMG_IOS=1", "-D_FORTIFY_SOURCE=0", "-Wall", "-Wextra", "-Wno-unused-parameter", "-std=gnu11", "-Icore/include"]
+
+[[target.ios-sys.src]]
+files = ["core/src/host/darwin/*.c"]
+exclude = ["core/src/host/darwin/mg_darwin_malloc.c"]
+
+[target.ios-shell]
+slices = ["armv7"]
+link = "archive"
+output = "build/meow/ios/libmegler-ios-shell.a"
+cflags = ["-fobjc-arc", "-O1", "-g", "-Icore/include", "-Wall", "-Wno-unused-parameter", "-Wno-deprecated-declarations", "-D_FORTIFY_SOURCE=0"]
+ldflags = ["-framework", "AVFoundation", "-framework", "AudioToolbox"]
+
+[[target.ios-shell.src]]
+files = ["app/ios/*.m"]
+
+[target.ios-asm]
+slices = ["armv7"]
+link = "archive"
+output = "build/meow/ios/libmegler-ios-asm.a"
+
+[[target.ios-asm.src]]
+files = ["core/src/host/darwin/*.S", "app/ios/*.S"]
+
+[step.ios-package]
+needs = ["ios-core", "ios-sys", "ios-shell", "ios-asm"]
+inputs = ["tools/meow-package-ios.sh", "build/meow/ios/libmegler-ios-core.a", "build/meow/ios/libmegler-ios-sys.a", "build/meow/ios/libmegler-ios-shell.a", "build/meow/ios/libmegler-ios-asm.a", "app/ios/Info.plist", "app/ios/control", "app/ios/postinst", "app/ios/prerm", "app/ios/strings/*.json", "app/shared/strings/*.json", "tools/ios.entitlements", "tools/ios-make-icons.py"]
+outputs = ["packages/Megler_iOS.deb"]
+run = [["bash", "tools/meow-package-ios.sh"]]
+bootstrap = true
+
+[package]
+id = "com.megler.ios"
+name = "Megler iOS"
+version = "0.1.0"
+description = "Megler Android runtime for jailbroken iOS"
+section = "Utilities"
+maintainer = "Megler contributors"

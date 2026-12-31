@@ -11,6 +11,8 @@
 #import "MGSettings.h"
 #import "MGTextViewController.h"
 
+#import <QuartzCore/QuartzCore.h>
+
 @interface MGLibraryViewController () <UIActionSheetDelegate> {
     NSArray *_paths;
     NSMutableDictionary *_reports;     /* path -> report */

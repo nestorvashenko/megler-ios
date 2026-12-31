@@ -15,10 +15,10 @@
 # itself has SQLite 3.22; a newer one reads and writes the same files.
 set -euo pipefail
 
-VERSION=3540000
+VERSION=3550000
 YEAR=2026
-SIZE=2990479
-SHA3=7b670a62fdfbd672b75fef004cb703c8a3e87d3a5cc7d675b4a08337004a2d93
+SIZE=3076745
+SHA3=d1ae05ff834bde94ce8d795034d3727ea12fae09711b96703539ba580b824214
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/build/sqlite"
 ZIP="$OUT/sqlite-amalgamation-$VERSION.zip"

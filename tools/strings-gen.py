@@ -3,10 +3,10 @@
 
     python tools/strings-gen.py OUT.h
 
-Reads app/Megler/strings/<tag>.json -- one file per language, a JSON object of key to text, a plural a JSON object of its
+Reads app/shared/strings/<tag>.json -- one file per language, a JSON object of key to text, a plural a JSON object of its
 CLDR categories ("one", "few", "many", "other") to texts -- and writes OUT.h, which shell/Text.cpp includes: each
-language's entries sorted by key (a plural's forms as "key#category"), and the languages, English first. tools/build-appx.sh
-writes it into its object folder, tools/report-test.sh into its own; it is never in the repository, and is written only
+language's entries sorted by key (a plural's forms as "key#category"), and the languages, English first. The generated
+header is written into a build folder and is never in the repository; it is written only
 when it changes (the one object that includes it is then compiled again).
 
 What it refuses: a file that is not JSON, a key or a text that is not a string (or a plural's object of strings), a key
@@ -87,11 +87,11 @@ def main():
     out_path = sys.argv[1]
     tags = [name[:-5] for name in os.listdir(STRINGS) if name.endswith(".json")]
     if "en" not in tags:
-        print("app/Megler/strings has no en.json, the texts' source", file=sys.stderr)
+        print("app/shared/strings has no en.json, the texts' source", file=sys.stderr)
         return 2
     tags.sort(key=lambda t: (ORDER.index(t) if t in ORDER else len(ORDER), t))
     lines = [
-        "// Written by tools/strings-gen.py from app/Megler/strings/*.json for this build: never edited, never in the repository.",
+        "// Written by tools/strings-gen.py from app/shared/strings/*.json for this build: never edited, never in the repository.",
         "#pragma once",
         "namespace megler::app::i18n::data {",
         "struct Entry { const char* key; const char* value; };",
@@ -102,7 +102,7 @@ def main():
         try:
             entries = load(os.path.join(STRINGS, tag + ".json"))
         except (ValueError, json.JSONDecodeError) as e:
-            print("app/Megler/strings/%s.json: %s" % (tag, e), file=sys.stderr)
+            print("app/shared/strings/%s.json: %s" % (tag, e), file=sys.stderr)
             return 1
         name = "lang%d" % i
         names.append((tag, name, len(entries)))

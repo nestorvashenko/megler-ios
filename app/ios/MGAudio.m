@@ -133,10 +133,15 @@ static BOOL g_recording;
    a player's Playback or a game's SoloAmbient. */
 static void category_apply(void)
 {
-    AVAudioSession *session = [AVAudioSession sharedInstance];
-    if (g_recording) [session setCategory:AVAudioSessionCategoryPlayAndRecord withOptions:AVAudioSessionCategoryOptionDefaultToSpeaker error:NULL];
-    else [session setCategory:g_playback ? AVAudioSessionCategoryPlayback : AVAudioSessionCategorySoloAmbient error:NULL];
-    [session setActive:YES error:NULL];
+    UInt32 category = g_recording ? kAudioSessionCategory_PlayAndRecord
+                    : g_playback ? kAudioSessionCategory_MediaPlayback
+                                 : kAudioSessionCategory_SoloAmbientSound;
+    AudioSessionSetProperty(kAudioSessionProperty_AudioCategory, sizeof(category), &category);
+    if (g_recording) {
+        UInt32 speaker = kAudioSessionOverrideAudioRoute_Speaker;
+        AudioSessionSetProperty(kAudioSessionProperty_OverrideAudioRoute, sizeof(speaker), &speaker);
+    }
+    AudioSessionSetActive(true);
 }
 
 void MGAudioSetPlayback(BOOL playback)
@@ -198,7 +203,11 @@ static bool mic_start(void *user, int rate, int channels)
     /* (On the app's thread: AVAudioSession takes any; the main thread may be waiting for this one.) */
     g_recording = YES;
     category_apply();
-    if (![AVAudioSession sharedInstance].inputAvailable) {
+    UInt32 input_available = 0;
+    UInt32 input_available_size = sizeof(input_available);
+    OSStatus input_status = AudioSessionGetProperty(kAudioSessionProperty_AudioInputAvailable,
+                                                     &input_available_size, &input_available);
+    if (input_status != noErr || !input_available) {
         MGLog(@"microphone: the device has none");
         st = -1;
     } else {

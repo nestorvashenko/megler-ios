@@ -1,6 +1,6 @@
 // The compatibility reports' words on Megler's screens (docs/REPORTS.md): Megler's texts (shell/Text.h) under "report.", in
 // every language Megler has. The first of Megler's screens to be translated, through a table of their own; that table is
-// now app/Megler/strings/<language>.json's "report." keys, and this is the name its callers know it by.
+// now app/shared/strings/<language>.json's "report." keys, and this is the name its callers know it by.
 #pragma once
 
 #include "shell/Text.h"

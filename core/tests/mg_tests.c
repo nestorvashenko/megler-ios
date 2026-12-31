@@ -25721,7 +25721,9 @@ int mg_tests_run(const char *libdir, const char *scratch, mg_test_sink sink, voi
     GROUP("zip", test_zip(scratch));
     GROUP("place_libs", test_place_libs(scratch));
     GROUP("sqlite", test_sqlite(scratch));
+#ifdef MG_HAVE_SQLITE
     GROUP("sqlite_ahead", test_sqlite_ahead(scratch));
+#endif
     GROUP("ipc", test_ipc(scratch));
     GROUP("textures", test_textures());
     GROUP("media", test_media(scratch));

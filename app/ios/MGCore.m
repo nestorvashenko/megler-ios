@@ -244,7 +244,8 @@ BOOL MGCoreInit(void)
          * "suspended with locked system files", every time Megler went to the background on an iPad 2 with a game on
          * screen). A plain file that cannot be written stands where the folder would be: OpenGL then keeps no cache.
          */
-        NSString *caches = [NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES) firstObject];
+        NSArray *cachePaths = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES);
+        NSString *caches = [cachePaths count] ? [cachePaths objectAtIndex:0] : nil;
         NSString *gl = [[caches stringByAppendingPathComponent:[NSBundle mainBundle].bundleIdentifier] stringByAppendingPathComponent:@"com.apple.opengl"];
         BOOL dir = NO;
         if (caches && (![fm fileExistsAtPath:gl isDirectory:&dir] || dir)) {
@@ -297,7 +298,8 @@ BOOL MGThemeNight(NSString *package) { return [MGSettingGet(MGSettingTheme, pack
 
 NSString *MGDeviceLocaleTag(void)
 {
-    NSString *lang = [[NSLocale preferredLanguages] firstObject] ?: @"en";
+    NSArray *languages = [NSLocale preferredLanguages];
+    NSString *lang = [languages count] ? [languages objectAtIndex:0] : @"en";
     NSString *region = [[NSLocale currentLocale] objectForKey:NSLocaleCountryCode];
     return [lang rangeOfString:@"-"].location == NSNotFound && region ? [NSString stringWithFormat:@"%@-%@", lang, region] : lang;
 }
@@ -349,7 +351,8 @@ NSDictionary *MGBundleUnpack(NSString *bundle, NSString *apk, void (^progress)(d
     NSMutableArray *langs = [NSMutableArray array];
     static int dpi;
     for (NSString *l in [NSLocale preferredLanguages]) {
-        NSString *code = [[l componentsSeparatedByString:@"-"] firstObject].lowercaseString;
+        NSArray *parts = [l componentsSeparatedByString:@"-"];
+        NSString *code = [[parts objectAtIndex:0] lowercaseString];
         if (code.length && ![langs containsObject:code]) [langs addObject:code];
         if (langs.count >= 3) break;
     }

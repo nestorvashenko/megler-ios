@@ -39,6 +39,39 @@
 #import <CoreVideo/CoreVideo.h>
 #import <UIKit/UIKit.h>
 
+/* Declarations for APIs introduced after the iOS 6.1 SDK. Calls are still guarded at runtime. */
+#ifndef AVAuthorizationStatusAuthorized
+typedef NS_ENUM(NSInteger, AVAuthorizationStatus) {
+    AVAuthorizationStatusNotDetermined = 0,
+    AVAuthorizationStatusRestricted = 1,
+    AVAuthorizationStatusDenied = 2,
+    AVAuthorizationStatusAuthorized = 3,
+};
+@interface AVCaptureDevice (MeglerIOS7Authorization)
++ (AVAuthorizationStatus)authorizationStatusForMediaType:(NSString *)mediaType;
++ (void)requestAccessForMediaType:(NSString *)mediaType completionHandler:(void (^)(BOOL granted))handler;
+@end
+#endif
+#ifndef AVFrameRateRange
+@interface AVFrameRateRange : NSObject
+@property(nonatomic, readonly) CMTime maxFrameDuration;
+@property(nonatomic, readonly) CMTime minFrameDuration;
+@end
+@interface AVCaptureDeviceFormat : NSObject
+@property(nonatomic, readonly) NSArray *videoSupportedFrameRateRanges;
+@end
+@interface AVCaptureDevice (MeglerIOS7Format)
+@property(nonatomic, readonly) AVCaptureDeviceFormat *activeFormat;
+@property(nonatomic) CMTime activeVideoMinFrameDuration;
+@property(nonatomic, readonly, getter=isAutoFocusRangeRestrictionSupported) BOOL autoFocusRangeRestrictionSupported;
+@property(nonatomic) NSInteger autoFocusRangeRestriction;
+@end
+enum { AVCaptureAutoFocusRangeRestrictionNone = 0, AVCaptureAutoFocusRangeRestrictionNear = 1 };
+#endif
+#ifndef AVErrorApplicationIsNotAuthorizedToUseDevice
+#define AVErrorApplicationIsNotAuthorizedToUseDevice AVErrorApplicationIsNotAuthorized
+#endif
+
 #include <mach/mach_time.h>
 #include <pthread.h>
 

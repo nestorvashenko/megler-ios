@@ -7,6 +7,8 @@
 #import "MGSettings.h"
 #import "MGStrings.h"
 
+#import <QuartzCore/QuartzCore.h>
+
 /*
  * Sections: Play; what the APK is; what to do with it (the W10M app page's: the app on the home screen, its own settings,
  * Clear data, Remove); the report's notes.

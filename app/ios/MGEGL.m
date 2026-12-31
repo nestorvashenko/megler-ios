@@ -40,6 +40,11 @@
 #import <OpenGLES/ES2/glext.h>
 #import <UIKit/UIKit.h>
 
+/* The iOS 6.1 SDK predates ES3; the runtime probe below only asks for this API on iOS 7+. */
+#ifndef kEAGLRenderingAPIOpenGLES3
+#define kEAGLRenderingAPIOpenGLES3 2
+#endif
+
 #include <dlfcn.h>
 #include <pthread.h>
 

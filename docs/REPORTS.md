@@ -27,7 +27,7 @@ The wire format is the inbox's `shared/protocol-v1.md`; Megler and the worker bo
   2026-12-01 14:05 UTC: ...", "Sent: 3, the last 2026-12-01 14:02 UTC").
 - Settings, **Compatibility Reports**: On or Off (Off: no form is offered and nothing is sent, not even what waits);
   **Sign With Windows Hello** (below); Send Again, Send Now, Delete Waiting Reports.
-- The texts are Megler's (`shell/Text.h`, docs/I18N.md), the keys under `report.` in `app/Megler/strings/<language>.json`,
+- The texts are Megler's (`shell/Text.h`, docs/I18N.md), the keys under `report.` in `app/shared/strings/<language>.json`,
   in Megler's language: Settings' choice, else the first of Windows' preferred languages Megler has, else English.
 - Reports are offered on Windows 10 Mobile only: the table is of its phones for now, and the worker takes no other
   family. On a PC the flag `reports-anywhere` (LocalState\flags) offers them all the same, to try the form and the

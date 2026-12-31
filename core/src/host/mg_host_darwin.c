@@ -1659,6 +1659,14 @@ bool mg_lock_try(mg_lock *l)
     l->owner = t_current;
     return true;
 }
+bool mg_lock_acquire_by(mg_lock *l, u64 deadline)
+{
+    while (!mg_lock_try(l)) {
+        if (mg_time_monotonic_ns() >= deadline) return false;
+        mg_sleep_ns(50000ull);
+    }
+    return true;
+}
 void mg_lock_release(mg_lock *l) { pthread_mutex_unlock(&l->m); }
 
 /* iOS has no monotonic clock for conditions (pthread_condattr_setclock); it has relative waits, which need none. */
@@ -4514,7 +4522,9 @@ static const char *tag_label(unsigned tag)
     switch (tag) {
     case VM_MEMORY_MALLOC: case VM_MEMORY_MALLOC_SMALL: case VM_MEMORY_MALLOC_LARGE: case VM_MEMORY_MALLOC_HUGE:
     case VM_MEMORY_REALLOC: case VM_MEMORY_MALLOC_TINY: case VM_MEMORY_MALLOC_LARGE_REUSABLE: case VM_MEMORY_MALLOC_LARGE_REUSED:
+#ifdef VM_MEMORY_MALLOC_NANO
     case VM_MEMORY_MALLOC_NANO:
+#endif
         return "malloc";
     case VM_MEMORY_IOKIT: return "IOKit (the graphics processor's buffers)";
     case VM_MEMORY_STACK: return "thread stacks";

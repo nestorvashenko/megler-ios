@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Makes what the Dalvik runtime (core/src/dvm) and its tests are built from and
-# run on. tools/build-tests.sh and tools/build-appx.sh call it; it is quick and
+# run on. tools/build-tests.sh calls it; it is quick and
 # changes no file whose contents would come out the same.
 #
 #   core/src/dvm/mg_dvm_boot_dex.h   the built-in java.lang (tools/dvm-boot.py)

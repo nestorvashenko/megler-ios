@@ -11,7 +11,7 @@
 //   - CNG: SHA-256, base64, AES-256-GCM against NIST's vectors and a tag that does not match, RSA-OAEP-SHA256 and PKCS #1
 //     signatures, the keys' DER read and written;
 //   - the device class from the model and the memory, the Snapdragon from the Adreno;
-//   - Megler's texts (shell/Text.cpp, app/Megler/strings): every language with every key, no other, English's
+//   - Megler's texts (shell/Text.cpp, app/shared/strings): every language with every key, no other, English's
 //     placeholders, its plural forms; the language Windows' list and Settings choose;
 //   - a report sealed under the inbox's TEST key and opened again with its private half, its parts read back, the trimming
 //     of logs too large, all logs refused when they cannot fit; the files tools/report-check.py checks with Python's
@@ -318,7 +318,7 @@ void testFacts() {
 
 // MARK: Texts
 
-/// Megler's texts (shell/Text.h, app/Megler/strings/*.json; docs/I18N.md): every language has every key English has and
+/// Megler's texts (shell/Text.h, app/shared/strings/*.json; docs/I18N.md): every language has every key English has and
 /// no other, each text the placeholders of English's, each plural the forms its language needs; the language chosen from
 /// Windows' list and Settings' choice; a text and a plural in each language, the report screens' keys as they were.
 void testText() {

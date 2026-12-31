@@ -19,13 +19,18 @@ static bool in_file(const mg_zip *z, u64 off, u64 len)
 bool mg_zip_pread(const mg_zip *z, u64 offset, void *buf, size_t n)
 {
     mg_zip *w = (mg_zip *)z;           /* the lock and the file's position are not the archive's contents */
-    i64 got;
+    size_t done = 0;
     int err = 0;
     if (!z->file || !in_file(z, offset, n)) return false;
     mg_lock_acquire(&w->lock);
-    got = mg_file_pread(z->file, buf, n, offset, &err);
+    /* pread is allowed to return short; APK tails can cross filesystem or cache boundaries. */
+    while (done < n) {
+        i64 got = mg_file_pread(z->file, (u8 *)buf + done, n - done, offset + done, &err);
+        if (got <= 0) break;
+        done += (size_t)got;
+    }
     mg_lock_release(&w->lock);
-    return got == (i64)n;
+    return done == n;
 }
 
 /* The end-of-central-directory record: the last 22 bytes, or earlier when the archive has a comment. `tail` is the end of the file. */
