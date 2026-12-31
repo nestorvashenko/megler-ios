@@ -1,5 +1,7 @@
 # Megler for iOS
 
+Made by [Computershik73](https://github.com/Computershik73).
+
 Megler runs Android apps on jailbroken 32-bit ARM iPhones and iPads running iOS 6 or later. APK Java bytecode and ARM native libraries run inside Megler's Android compatibility layer.
 
 ## Build
